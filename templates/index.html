@@ -51,10 +51,9 @@
     <section id="home" class="hero">
         <div class="hero-content">
             <div class="profile-picture">
-                <!-- FIXED: Use Flask url_for to load profile picture -->
-                <img src="{{ url_for('static', filename='images/profile.jpg') }}" 
+                <img src="{{ url_for('static', filename='images/profile.png') }}"
                      alt="{{ data.name }}"
-                     onerror="this.src='https://ui-avatars.com/api/?name={{ data.name }}&size=200&background=667eea&color=fff&bold=true'">
+                     onerror="this.src='https://ui-avatars.com/api/?name={{ data.name | urlencode }}&size=200&background=667eea&color=fff&bold=true'">
             </div>
             <h1 class="hero-title">Hi, I'm <span class="highlight">{{ data.name }}</span></h1>
             <p class="hero-subtitle">{{ data.title }}</p>
@@ -186,7 +185,7 @@
                         {% endfor %}
                     </div>
                     <div class="project-links">
-                        {% if "Medical AI Assistant" in project.title or "Prescription OCR" in project.title %}
+                        {% if project.link %}
                         <a href="{{ project.link }}" class="project-link" target="_blank">
                             <i class="fas fa-external-link-alt"></i> Live Demo
                         </a>
